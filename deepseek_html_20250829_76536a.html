@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pembelajaran Interaktif</title>
+    <style>
+        /* Reset dan gaya dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigasi */
+        nav {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .menu-item {
+            position: relative;
+        }
+        
+        .menu-item a {
+            display: block;
+            padding: 18px 25px;
+            color: #4b6cb7;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .menu-item a:hover {
+            background-color: #f0f4ff;
+            border-bottom: 3px solid #4b6cb7;
+        }
+        
+        .menu-item a.active {
+            background-color: #4b6cb7;
+            color: white;
+            border-bottom: 3px solid #182848;
+        }
+        
+        /* Konten utama */
+        .content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+            margin-bottom: 30px;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .content h2 {
+            color: #4b6cb7;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f4ff;
+        }
+        
+        /* Tombol */
+        .btn {
+            display: inline-block;
+            background: #4b6cb7;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #3a559d;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Kartu materi */
+        .card {
+            background: #f9fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4b6cb7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card h3 {
+            margin-bottom: 10px;
+            color: #4b6cb7;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+            }
+            
+            .menu-item a {
+                text-align: center;
+                border-bottom: 1px solid #f0f4ff;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Aplikasi Pembelajaran Interaktif</h1>
+            <p>Platform belajar menyenangkan dengan berbagai fitur</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <nav>
+            <ul class="menu">
+                <li class="menu-item"><a href="#" class="nav-link active" data-target="home">Halaman Utama</a></li>
+                <li class="menu-item"><a href="#" class="nav-link" data-target="materi">Materi</a></li>
+                <li class="menu-item"><a href="#" class="nav-link" data-target="video">Video/Animasi</a></li>
+                <li class="menu-item"><a href="#" class="nav-link" data-target="latihan">Latihan Interaktif</a></li>
+                <li class="menu-item"><a href="#" class="nav-link" data-target="evaluasi">Evaluasi</a></li>
+                <li class="menu-item"><a href="#" class="nav-link" data-target="profil">Profil Pembuat</a></li>
+            </ul>
+        </nav>
+        
+        <main class="content">
+            <!-- Halaman Utama -->
+            <section id="home" class="content-section active">
+                <h2>Selamat Datang di Aplikasi Pembelajaran</h2>
+                <p>Pilih menu di atas untuk menjelajahi berbagai fitur pembelajaran yang tersedia:</p>
+                <div class="card">
+                    <h3>📚 Materi Pembelajaran</h3>
+                    <p>Akses berbagai materi pembelajaran yang disusun secara sistematis dan mudah dipahami.</p>
+                </div>
+                <div class="card">
+                    <h3>🎥 Video/Animasi</h3>
+                    <p>Tonton video dan animasi menarik yang akan membantu pemahaman konsep pembelajaran.</p>
+                </div>
+                <div class="card">
+                    <h3>🎮 Latihan Interaktif</h3>
+                    <p>Uji pemahaman Anda dengan latihan interaktif yang menyenangkan dan edukatif.</p>
+                </div>
+                <div class="card">
+                    <h3>📝 Evaluasi</h3>
+                    <p>Ikuti evaluasi untuk mengukur pencapaian belajar Anda.</p>
+                </div>
+            </section>
+            
+            <!-- Materi -->
+            <section id="materi" class="content-section">
+                <h2>Materi Pembelajaran</h2>
+                <div class="card">
+                    <h3>Bab 1: Pengenalan</h3>
+                    <p>Materi pengenalan konsep dasar yang perlu dipahami sebelum melanjutkan ke bab berikutnya.</p>
+                    <a href="#" class="btn" id="baca-materi">Baca</a>
+                </div>
+                <div class="card">
+                    <h3>Bab 2: Konsep Inti</h3>
+                    <p>Pembahasan mendalam tentang konsep inti dari topik yang dipelajari.</p>
+                    <a href="#" class="btn" id="baca-materi2">Baca</a>
+                </div>
+                <div id="materi-detail" style="display: none;">
+                    <h3>Detail Materi</h3>
+                    <p>Ini adalah konten materi yang dipilih. Di sini akan ditampilkan teks, gambar, dan penjelasan lengkap tentang topik yang dipelajari.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget ultricies ultricies, nunc nisl aliquam nunc, eget aliquam nisl nunc eget nisl.</p>
+                    <a href="#" class="btn btn-secondary" id="kembali-materi">Kembali</a>
+                </div>
+            </section>
+            
+            <!-- Video/Animasi -->
+            <section id="video" class="content-section">
+                <h2>Video/Animasi Pembelajaran</h2>
+                <div class="card">
+                    <h3>Video Pembelajaran 1</h3>
+                    <p>Video penjelasan tentang konsep dasar.</p>
+                    <a href="#" class="btn" id="tonton-video">Tonton</a>
+                </div>
+                <div class="card">
+                    <h3>Animasi Interaktif</h3>
+                    <p>Animasi yang menjelaskan proses secara visual.</p>
+                    <a href="#" class="btn" id="tonton-animasi">Tonton</a>
+                </div>
+                <div id="video-player" style="display: none; text-align: center; margin-top: 20px;">
+                    <h3>Sedang Memutar Video</h3>
+                    <div style="background: #000; height: 300px; display: flex; align-items: center; justify-content: center; color: white; margin: 20px 0;">
+                        [Area Pemutaran Video]
+                    </div>
+                    <a href="#" class="btn btn-secondary" id="kembali-video">Kembali</a>
+                </div>
+            </section>
+            
+            <!-- Latihan Interaktif -->
+            <section id="latihan" class="content-section">
+                <h2>Latihan Interaktif</h2>
+                <div class="card">
+                    <h3>Kuis Pemahaman</h3>
+                    <p>Uji pemahaman Anda dengan kuis singkat yang menyenangkan.</p>
+                    <a href="#" class="btn" id="main-kuis">Mainkan</a>
+                </div>
+                <div id="kuis-area" style="display: none;">
+                    <h3>Kuis Interaktif</h3>
+                    <div class="card">
+                        <p><strong>Pertanyaan 1:</strong> Apa jawaban dari pertanyaan ini?</p>
+                        <div style="margin: 15px 0;">
+                            <label><input type="radio" name="quiz" value="A"> Pilihan A</label><br>
+                            <label><input type="radio" name="quiz" value="B"> Pilihan B</label><br>
+                            <label><input type="radio" name="quiz" value="C"> Pilihan C</label><br>
+                            <label><input type="radio" name="quiz" value="D"> Pilihan D</label>
+                        </div>
+                        <a href="#" class="btn" id="submit-answer">Submit Jawaban</a>
+                    </div>
+                    <div id="skor-area" style="display: none; text-align: center; margin-top: 20px;">
+                        <h3>Skor Anda: <span id="skor-nilai">80</span></h3>
+                        <p>Selamat! Anda telah menyelesaikan kuis.</p>
+                        <a href="#" class="btn btn-secondary" id="kembali-latihan">Kembali</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Evaluasi -->
+            <section id="evaluasi" class="content-section">
+                <h2>Evaluasi Pembelajaran</h2>
+                <div class="card">
+                    <h3>Ujian Akhir Modul</h3>
+                    <p>Ikuti ujian akhir untuk mengukur pemahaman Anda secara keseluruhan.</p>
+                    <a href="#" class="btn" id="mulai-evaluasi">Mulai Evaluasi</a>
+                </div>
+                <div id="evaluasi-area" style="display: none;">
+                    <h3>Evaluasi Pembelajaran</h3>
+                    <div class="card">
+                        <p>Di sini akan ditampilkan soal-soal evaluasi. Setelah menyelesaikan semua soal, Anda akan melihat hasil evaluasi.</p>
+                        <a href="#" class="btn" id="lihat-hasil">Lihat Hasil</a>
+                    </div>
+                    <div id="hasil-area" style="display: none; text-align: center; margin-top: 20px;">
+                        <h3>Hasil Evaluasi</h3>
+                        <p>Nilai Anda: <strong>85</strong></p>
+                        <p>Status: <strong>Lulus</strong></p>
+                        <a href="#" class="btn btn-secondary" id="kembali-evaluasi">Kembali</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Profil Pembuat -->
+            <section id="profil" class="content-section">
+                <h2>Profil Pembuat</h2>
+                <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <div style="width: 150px; height: 150px; border-radius: 50%; background: #4b6cb7; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                        AI
+                    </div>
+                    <h3>Nama Pembuat</h3>
+                    <p>Seorang pengembang aplikasi pendidikan yang passionate dalam menciptakan pengalaman belajar yang menarik dan efektif.</p>
+                    <div class="card" style="margin-top: 20px;">
+                        <h4>Kontak</h4>
+                        <p>Email: creator@example.com</p>
+                        <p>Website: www.example.com</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Aplikasi Pembelajaran Interaktif. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigasi antar menu
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Update active navigation link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target section
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Fungsi untuk materi (Baca → Kembali)
+            document.getElementById('baca-materi')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('#materi .card').forEach(card => card.style.display = 'none');
+                document.getElementById('materi-detail').style.display = 'block';
+            });
+            
+            document.getElementById('baca-materi2')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('#materi .card').forEach(card => card.style.display = 'none');
+                document.getElementById('materi-detail').style.display = 'block';
+            });
+            
+            document.getElementById('kembali-materi')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('materi-detail').style.display = 'none';
+                document.querySelectorAll('#materi .card').forEach(card => card.style.display = 'block');
+            });
+            
+            // Fungsi untuk video (Tonton → Kembali)
+            document.getElementById('tonton-video')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('#video .card').forEach(card => card.style.display = 'none');
+                document.getElementById('video-player').style.display = 'block';
+            });
+            
+            document.getElementById('tonton-animasi')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('#video .card').forEach(card => card.style.display = 'none');
+                document.getElementById('video-player').style.display = 'block';
+            });
+            
+            document.getElementById('kembali-video')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('video-player').style.display = 'none';
+                document.querySelectorAll('#video .card').forEach(card => card.style.display = 'block');
+            });
+            
+            // Fungsi untuk latihan interaktif (Mainkan → Skor)
+            document.getElementById('main-kuis')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('#latihan .card').forEach(card => card.style.display = 'none');
+                document.getElementById('kuis-area').style.display = 'block';
+            });
+            
+            document.getElementById('submit-answer')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('kuis-area').style.display = 'none';
+                document.getElementById('skor-area').style.display = 'block';
+            });
+            
+            document.getElementById('kembali-latihan')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('skor-area').style.display = 'none';
+                document.querySelectorAll('#latihan .card').forEach(card => card.style.display = 'block');
+            });
+            
+            // Fungsi untuk evaluasi (Hasil → Kembali)
+            document.getElementById('mulai-evaluasi')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('#evaluasi .card').forEach(card => card.style.display = 'none');
+                document.getElementById('evaluasi-area').style.display = 'block';
+            });
+            
+            document.getElementById('lihat-hasil')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('evaluasi-area').style.display = 'none';
+                document.getElementById('hasil-area').style.display = 'block';
+            });
+            
+            document.getElementById('kembali-evaluasi')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('hasil-area').style.display = 'none';
+                document.querySelectorAll('#evaluasi .card').forEach(card => card.style.display = 'block');
+            });
+        });
+    </script>
+</body>
+</html>
